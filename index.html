@@ -99,6 +99,8 @@
       padding-bottom: max(1.6rem, env(safe-area-inset-bottom));
       opacity: 0;
       visibility: hidden;
+      overflow-x: hidden;
+      overflow-y: auto;   /* short screens scroll instead of cutting off the buttons */
       transform: translateX(24px);
       transition: opacity 0.35s ease, transform 0.35s ease, visibility 0s linear 0.35s;
     }
@@ -113,7 +115,8 @@
     .page.leaving-back { transform: translateX(24px); }
     .page.leaving { transform: translateX(-24px); }
 
-    .grow { flex: 1; }
+    .page > * { flex-shrink: 0; }
+    .page > .grow { flex: 1 0 0.8rem; }
 
     /* ---------- BUTTONS ---------- */
     .btn {
@@ -646,6 +649,14 @@
       .moon { width: 70px; height: 70px; }
       .duit-raya { font-size: 2.5rem; }
       .packet { margin-top: 1.3rem; }
+      .review-hero { margin-top: 0.6rem; }
+      .review-hero .amount { font-size: 2.2rem; }
+      .card { margin-top: 0.8rem; }
+      .detail { padding: 0.55rem 0; }
+      .safety { margin-top: 0.7rem; padding: 0.6rem 0.8rem; }
+      #pageConfirm .btn { padding: 0.8rem; }
+      #pageConfirm .btn-ghost { margin-top: 0.2rem; }
+      #pageConfirm { padding-bottom: max(0.6rem, env(safe-area-inset-bottom)); }
     }
   </style>
 </head>
